@@ -1,4 +1,4 @@
-<!-- owner: Automata | zone: technical | purpose: wiki index for shikanime-labs/actions, comment-driven GitHub Actions for PR operations -->
+<!-- owner: Automata | zone: technical | purpose: wiki index for shikanime-labs/actions, composite GitHub Actions for PR operations -->
 # Actions
 
 Comment-driven composite GitHub Actions that automate common PR operations
@@ -8,4 +8,4 @@ backport, run dispatch, and stack landing. A PR comment triggers each action.
 ## Pages
 
 - [Architecture](Architecture) — action inventory and request flow
-- [Operations](Operations) — permissions, workflow wiring, comment commands
+- [Operations](Operations) — permissions, workflow wiring, PR operation actions

@@ -2,15 +2,8 @@
 # Actions — Architecture
 
 The repo ships composite actions only. Each directory is one `action.yaml`
-consumed by caller workflows. Comment commands live under `command/`,
+consumed by caller workflows. PR-operation helpers live at the top level,
 infrastructure helpers under `nix/`, build-tool integrations alongside.
-
-## Comment Commands
-
-- `command/rebase` — rebases the current PR on its base branch
-- `command/close` — closes the PR and optionally cleans up remote branches
-- `command/backport` — backports onto a target branch
-- `command/run` — triggers a workflow dispatch
 
 ## Landing
 
@@ -29,6 +22,5 @@ infrastructure helpers under `nix/`, build-tool integrations alongside.
 - `nix/integration`, `pnpm/integration`, `skaffold/integration`,
   `skaffold/setup-profiles-jobs`, `flux/flux-push` — build/deploy helpers
 
-The repo's own workflows live in `.github/workflows/`: `commands`,
-`integration`, `nix`, and `release`. The flake and pnpm-lock drive the
-toolchain.
+The repo's own workflows live in `.github/workflows/`: `integration`, `nix`,
+and `release`. The flake and pnpm-lock drive the toolchain.
