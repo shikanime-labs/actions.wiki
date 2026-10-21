@@ -1,18 +1,18 @@
 <!-- owner: Automata | zone: technical | purpose: actions usage: required permissions, workflow wiring, and comment command syntax -->
-
 # Actions — Operations
 
-## Wire the comment workflow
+## Wire the Comment Workflow
 
 Add `.github/workflows/commands.yaml` with an `issue_comment: created`
-trigger; each job guards on the comment body (`contains(github.event.comment.body, '.rebase')`
-etc.), checks out with full history, and calls the action. See the README for
-the complete reference workflow.
+trigger. Each job guards on the comment body, for example
+`contains(github.event.comment.body, '.rebase')`. Each job checks out with
+full history and calls the action. See the README for the complete reference
+workflow.
 
 ## Permissions
 
-Configure at workflow or job level; with a GitHub App token request matching
-scopes via `actions/create-github-app-token`:
+Configure permissions at workflow or job level. Request matching scopes with a
+GitHub App token via `actions/create-github-app-token`:
 
 | Action  | Permissions                                        |
 | ------- | -------------------------------------------------- |
@@ -22,9 +22,9 @@ scopes via `actions/create-github-app-token`:
 | Backport| contents: write, pull-requests: write, issues: write |
 | Update  | contents: write, pull-requests: write, issues: write |
 
-## Comment commands
+## Comment Commands
 
-- `.land` — land the current PR stack; `.land | ghstack|slpr|ghpr`
+- `.land` — land the current PR stack. Full form: `.land | ghstack|slpr|ghpr`
 - `.rebase` — rebase onto base branch
 - `.close` — close PR, optionally clean remote branches
 - `.backport | <target-branch>` — backport
