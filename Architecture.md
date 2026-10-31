@@ -15,7 +15,10 @@ infrastructure helpers under `nix/`, build-tool integrations alongside.
 - `checkout`, `checks`, `direnv`, `release`, `rebase`, `close`, `backport`,
   `run` — standalone wrappers reusable outside the comment flow
 - `nix/setup` — installs Nix, configures Cachix, and optionally configures
-  QEMU
+  QEMU. Cachix pushes run in store-scan mode (`useDaemon: false`): the
+  daemon's post-stop upload races job teardown and silently drops multi-GB
+  paths, so the step scans the store and waits for every path to land before
+  it ends
 - `nix/setup-checks-jobs` — builds a `{ system, runner }` matrix for checks
 - `nix/setup-packages-jobs` — builds a `{ system, runner, name }` matrix for
   builds
