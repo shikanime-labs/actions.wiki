@@ -1,11 +1,15 @@
 <!-- owner: Automata | zone: technical | purpose: wiki index for shikanime-labs/actions, composite GitHub Actions for PR operations -->
 # Actions
 
-Comment-driven composite GitHub Actions that automate common PR operations
-using Sapling, ghstack, and jujutsu. The operations cover rebase, close,
-backport, run dispatch, and stack landing. A PR comment triggers each action.
+Composite GitHub Actions invoked directly from caller workflows: PR operations
+(land, rebase, close, backport) across the ghstack, Sapling, and plain-GitHub
+stack methods, plus Nix setup/matrix helpers and build-tool integrations.
+
+The canonical technical doc is
+[`docs/composite-actions.md`](https://github.com/shikanime-labs/actions/blob/main/docs/composite-actions.md)
+in the repo.
 
 ## Pages
 
-- [Architecture](Architecture) — action inventory and request flow
-- [Operations](Operations) — permissions, workflow wiring, PR operation actions
+- [Architecture](Architecture) — action inventory and stack methods
+- [Operations](Operations) — permissions and commit signing

@@ -1,4 +1,4 @@
-<!-- owner: Automata | zone: technical | purpose: actions usage: composite actions for PR operations, required permissions, and signing -->
+<!-- owner: Automata | zone: technical | purpose: actions usage: permissions for the PR-operation actions and commit signing -->
 # Actions — Operations
 
 ## Permissions
@@ -12,9 +12,14 @@ GitHub App token via `actions/create-github-app-token`:
 | Rebase  | contents: write, issues: write                     |
 | Close   | pull-requests: write, contents: write, issues: write |
 | Backport| contents: write, pull-requests: write, issues: write |
-| Update  | contents: write, pull-requests: write, issues: write |
 
 ## Signing
 
-`rebase` accepts `gpg-passphrase`, `gpg-private-key`, `sign-commits`,
-`email`, `fullname`, `username` so rebased commits stay signed.
+`checkout` is the only action that configures commit signing: `sign-commits`
+plus `gpg-private-key`, `gpg-passphrase`, `email`, `fullname`, `username`
+import a GPG key so the commits it produces are signed. The other
+PR-operation actions (`rebase`, `land`, `close`, `backport`) carry no signing
+inputs.
+
+Per-action inputs and the stack methods are documented canonically in
+[`docs/composite-actions.md`](https://github.com/shikanime-labs/actions/blob/main/docs/composite-actions.md).
