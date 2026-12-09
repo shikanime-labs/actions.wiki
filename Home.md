@@ -13,6 +13,8 @@ in the repo.
 
 - [Architecture](Architecture) — action inventory and stack methods
 - [Operations](Operations) — permissions and commit signing
+- [CI evaluation](CI-evaluation) — pull-based CI controller candidates and
+  the nixbot recommendation
 
 ## Contribution
 

@@ -4,3 +4,4 @@
 
 - [Architecture](Architecture)
 - [Operations](Operations)
+- [CI evaluation](CI-evaluation)
